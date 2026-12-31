@@ -45,7 +45,7 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
 <p class="sub center">Prima pensa, poi scrolla.</p>
 
 <button class="btn" onclick="downloadApk()">⬇️ Scarica l'app →</button>
-<p class="small center" id="dlmsg">Versione 2.5 · Android · gratis · nessun account</p>
+<p class="small center" id="dlmsg">Versione 2.6 · Android · gratis · nessun account</p>
 
 <div class="flow">
   <div class="step"><span class="e">📱</span><b>Apri Instagram</b></div><div class="arrow">→</div>
@@ -60,6 +60,7 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
 
 <div class="pills">
   <span class="pill">🔢 Logica</span><span class="pill">🧠 Memoria</span><span class="pill">🎤 Battute</span>
+  <span class="pill">💯 100 modi per...</span>
   <span class="pill">🇬🇧🇪🇸🇫🇷🇵🇹 Lingue</span><span class="pill">📖 Lettura</span><span class="pill">🎵 Canzoni</span>
   <span class="pill">🏋️ Squat</span><span class="pill">🎯 Al tuo livello</span>
 </div>
@@ -87,13 +88,13 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
 </main>
 <script>
 function downloadApk(){var m=document.getElementById('dlmsg');if(m)m.textContent='Preparo il download…';
- fetch('mica-scrollo-2.5.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
+ fetch('mica-scrollo-2.6.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
   var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-2.5.apk';document.body.appendChild(a);a.click();a.remove();
+  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-2.6.apk';document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url);},60000);
-  if(m)m.textContent='Fatto: apri il download e tocca mica-scrollo-2.5.apk';
+  if(m)m.textContent='Fatto: apri il download e tocca mica-scrollo-2.6.apk';
  }).catch(function(){if(m)m.textContent='Non riuscito: riprova.';});}
 </script>
 </body></html>
