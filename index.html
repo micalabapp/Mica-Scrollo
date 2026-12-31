@@ -25,22 +25,21 @@ footer{margin-top:32px;color:#888;font-size:13px;text-align:center;line-height:1
 <div class="icon" aria-hidden="true">⏸️</div>
 <h1 class="center">Mica Scrollo</h1>
 <p class="sub center">Prima pensa, poi scrolla</p>
-<p class="desc center">Quando apri Instagram, Mica Scrollo ti intercetta: ti chiede cosa cercavi, ti propone una micro-attività da 2 minuti e, per entrare comunque, devi vincere un rompicapo — un calcolo, un rilancio comico o un piccolo esercizio di inglese.</p>
+<p class="desc center">Quando apri Instagram, Mica Scrollo ti intercetta: ti propone subito una micro-attività da 2 minuti da fare sul telefono e, per entrare comunque, devi vincere un rompicapo — un calcolo, un rilancio comico o un piccolo esercizio di inglese.</p>
 
 <button class="btn" onclick="downloadApk()">Scarica l'app Android</button>
-<p class="small center" id="dlmsg">Versione 1.3 · Android 8.0 o superiore · gratis, nessun account</p>
+<p class="small center" id="dlmsg">Versione 1.4 · Android 8.0 o superiore · gratis, nessun account</p>
 
 <h2>Come funziona</h2>
-<div class="card"><h3>1. «Cosa cercavi?»</h3><p>Appena apri un social scelto da te (di base Instagram), compare una schermata che ti chiede perché lo hai aperto: noia, pausa, una persona, un'informazione, abitudine. Già nominarlo rompe l'automatismo.</p></div>
-<div class="card"><h3>2. Un sostituto, non un divieto</h3><p>Ti propone una micro-attività da 2 minuti dal tuo elenco: esercizi di dizione, piegamenti, una pagina di libro, due righe scritte, una battuta ad alta voce, cinque frasi di inglese. L'elenco lo modifichi tu.</p></div>
-<div class="card"><h3>3. Sblocco scomodo</h3><p>Vuoi entrare comunque? Devi risolvere un rompicapo: calcolo mentale, sequenza di numeri, anagramma, un rilancio comico da scrivere nel momento, oppure un esercizio di inglese. Se vinci, sessione a tempo: allo scadere, nuova pausa.</p></div>
+<div class="card"><h3>1. Un sostituto, non un divieto</h3><p>Appena apri un social scelto da te (di base Instagram), compare subito una micro-attività da 2 minuti dal tuo elenco, da fare direttamente sul telefono: esercizio di dizione, una battuta ad alta voce, inglese, due righe scritte, un messaggio gentile. L'elenco lo modifichi tu.</p></div>
+<div class="card"><h3>2. Sblocco scomodo</h3><p>Vuoi entrare comunque? Devi risolvere un rompicapo: calcolo mentale, sequenza di numeri, anagramma, un rilancio comico da scrivere nel momento, oppure un esercizio di inglese. Se vinci, sessione a tempo: allo scadere, nuova pausa.</p></div>
 
 <h2>Installazione</h2>
 <ol>
 <li>Tocca «Scarica l'app Android» qui sopra. Se richiesto, tocca «Scarica comunque».</li>
-<li>Apri il download e tocca <strong>mica-scrollo-1.3.apk</strong>. Consenti l'installazione da questa fonte, se Android te lo chiede.</li>
+<li>Apri il download e tocca <strong>mica-scrollo-1.4.apk</strong>. Consenti l'installazione da questa fonte, se Android te lo chiede.</li>
 <li>Apri Mica Scrollo e segui la configurazione guidata: attiva accessibilità, «mostra sopra altre app» e batteria senza restrizioni.</li>
-<li>Prova: apri Instagram. Deve comparire «Un attimo. Cosa cercavi?».</li>
+<li>Prova: apri Instagram. Deve comparire subito la micro-attività da 2 minuti.</li>
 </ol>
 <p class="small">Se hai già una versione precedente, installa la nuova sopra: impostazioni e statistiche restano.</p>
 
@@ -50,13 +49,13 @@ footer{margin-top:32px;color:#888;font-size:13px;text-align:center;line-height:1
 </main>
 <script>
 function downloadApk(){var m=document.getElementById('dlmsg');if(m)m.textContent='Preparo il download…';
- fetch('mica-scrollo-1.3.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
+ fetch('mica-scrollo-1.4.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
   var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-1.3.apk';document.body.appendChild(a);a.click();a.remove();
+  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-1.4.apk';document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url);},60000);
-  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-scrollo-1.3.apk.';
+  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-scrollo-1.4.apk.';
  }).catch(function(){if(m)m.textContent='Download non riuscito: controlla la connessione e riprova.';});}
 </script>
 </body></html>
