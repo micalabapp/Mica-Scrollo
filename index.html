@@ -28,7 +28,7 @@ footer{margin-top:32px;color:#888;font-size:13px;text-align:center;line-height:1
 <p class="desc center">Quando apri Instagram, Mica Scrollo ti intercetta: ti propone subito una micro-attività da 2 minuti da fare sul telefono e, per entrare comunque, devi vincere un rompicapo — un calcolo, un rilancio comico, un esercizio di inglese, la lettura di un classico, una canzone da cantare o tradurre, una serie di squat contati dal telefono in tasca, un gioco di memoria o un esercizio creativo. Oppure scegli tu dall'archivio, o lascia fare al caso col pulsante Random.</p>
 
 <button class="btn" onclick="downloadApk()">Scarica l'app Android</button>
-<p class="small center" id="dlmsg">Versione 1.6 · Android 8.0 o superiore · gratis, nessun account</p>
+<p class="small center" id="dlmsg">Versione 1.7 · Android 8.0 o superiore · gratis, nessun account</p>
 
 <h2>Come funziona</h2>
 <div class="card"><h3>1. Un sostituto, non un divieto</h3><p>Appena apri un social scelto da te (di base Instagram), compare subito una micro-attività da 2 minuti dal tuo elenco, da fare direttamente sul telefono: esercizio di dizione, una battuta ad alta voce, inglese, due righe scritte, un messaggio gentile. L'elenco lo modifichi tu.</p></div>
@@ -38,25 +38,25 @@ footer{margin-top:32px;color:#888;font-size:13px;text-align:center;line-height:1
 <h2>Installazione</h2>
 <ol>
 <li>Tocca «Scarica l'app Android» qui sopra. Se richiesto, tocca «Scarica comunque».</li>
-<li>Apri il download e tocca <strong>mica-scrollo-1.6.apk</strong>. Consenti l'installazione da questa fonte, se Android te lo chiede.</li>
+<li>Apri il download e tocca <strong>mica-scrollo-1.7.apk</strong>. Consenti l'installazione da questa fonte, se Android te lo chiede.</li>
 <li>Apri Mica Scrollo e segui la configurazione guidata: attiva accessibilità, «mostra sopra altre app» e batteria senza restrizioni.</li>
 <li>Prova: apri Instagram. Deve comparire subito la micro-attività da 2 minuti.</li>
 </ol>
-<p class="small">Se hai già una versione precedente, installa la nuova sopra: impostazioni e statistiche restano.</p>
+<p class="small">Se hai già una versione precedente, installa la nuova sopra: impostazioni e statistiche restano. Dalla 1.7 in poi gli aggiornamenti si fanno da dentro l'app, col pulsante «Controlla aggiornamenti»: niente più download a mano da questa pagina.</p>
 
-<div class="warn"><strong>Un attrito, non una prigione.</strong> Puoi sempre disattivare il servizio o disinstallare l'app: il punto è che farlo richieda una decisione consapevole, non un tap automatico. I dati restano solo sul tuo telefono: nessun account, nessun invio, l'app non usa internet.</div>
+<div class="warn"><strong>Un attrito, non una prigione.</strong> Puoi sempre disattivare il servizio o disinstallare l'app: il punto è che farlo richieda una decisione consapevole, non un tap automatico. I dati restano solo sul tuo telefono: nessun account, nessun invio. L'app si collega a internet solo per controllare gli aggiornamenti, quando lo chiedi tu col pulsante «Controlla aggiornamenti» nella schermata principale, e solo a questa pagina: nessun dato tuo viene inviato.</div>
 
 <footer>Mica Scrollo · app Android gratuita<br>Il servizio di accessibilità guarda solo quale app passa in primo piano: non legge contenuti, messaggi o password.</footer>
 </main>
 <script>
 function downloadApk(){var m=document.getElementById('dlmsg');if(m)m.textContent='Preparo il download…';
- fetch('mica-scrollo-1.6.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
+ fetch('mica-scrollo-1.7.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
   var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-1.6.apk';document.body.appendChild(a);a.click();a.remove();
+  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-1.7.apk';document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url);},60000);
-  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-scrollo-1.6.apk.';
+  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-scrollo-1.7.apk.';
  }).catch(function(){if(m)m.textContent='Download non riuscito: controlla la connessione e riprova.';});}
 </script>
 </body></html>
