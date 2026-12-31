@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mica Scrollo – Prima pensa, poi scrolla</title>
+<meta name="description" content="Mica Scrollo ti intercetta quando apri Instagram, ti propone una micro-attività da 2 minuti e per entrare devi vincere un rompicapo.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#FFF8E7;color:#1c1c1c}
+main{max-width:560px;margin:0 auto;padding:28px 20px 44px}
+h1{font-size:44px;margin:16px 0 6px;letter-spacing:-.5px;line-height:1.05}
+h2{font-size:26px;margin:28px 0 10px;line-height:1.15}
+.sub{color:#C62828;font-size:21px;font-weight:800;margin:0 auto 18px;line-height:1.3}
+.desc{font-size:18px;line-height:1.55;color:#333;margin:0 0 18px}
+.center{text-align:center}
+.icon{width:120px;height:120px;border-radius:32px;background:#F5C542;display:flex;align-items:center;justify-content:center;font-size:64px;margin:18px auto 8px;box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.btn{display:block;width:100%;min-height:60px;border:0;border-radius:999px;background:#F5C542;color:#111;font-size:19px;font-weight:800;padding:16px 20px;margin:12px 0;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 4px 14px rgba(198,140,0,.25)}
+.btn:active{transform:scale(.99)}
+.small{font-size:14px;color:#666;line-height:1.45}
+.card{background:#fff;border-radius:22px;padding:18px;margin:10px 0;box-shadow:0 3px 14px rgba(0,0,0,.07)}
+.card h3{margin:2px 0 6px;font-size:20px}.card p{margin:0;line-height:1.45;color:#333}
+ol{line-height:1.6;font-size:17px;padding-left:22px}
+.warn{background:#FFF3CD;border-radius:16px;padding:14px 16px;line-height:1.5;margin:14px 0}
+footer{margin-top:32px;color:#888;font-size:13px;text-align:center;line-height:1.5}
+</style></head>
+<body><main>
+<div class="icon" aria-hidden="true">⏸️</div>
+<h1 class="center">Mica Scrollo</h1>
+<p class="sub center">Prima pensa, poi scrolla</p>
+<p class="desc center">Quando apri Instagram, Mica Scrollo ti intercetta: ti chiede cosa cercavi, ti propone una micro-attività da 2 minuti e, per entrare comunque, devi vincere un rompicapo — un calcolo, un rilancio comico o un piccolo esercizio di inglese.</p>
+
+<button class="btn" onclick="downloadApk()">Scarica l'app Android</button>
+<p class="small center" id="dlmsg">Versione 1.3 · Android 8.0 o superiore · gratis, nessun account</p>
+
+<h2>Come funziona</h2>
+<div class="card"><h3>1. «Cosa cercavi?»</h3><p>Appena apri un social scelto da te (di base Instagram), compare una schermata che ti chiede perché lo hai aperto: noia, pausa, una persona, un'informazione, abitudine. Già nominarlo rompe l'automatismo.</p></div>
+<div class="card"><h3>2. Un sostituto, non un divieto</h3><p>Ti propone una micro-attività da 2 minuti dal tuo elenco: esercizi di dizione, piegamenti, una pagina di libro, due righe scritte, una battuta ad alta voce, cinque frasi di inglese. L'elenco lo modifichi tu.</p></div>
+<div class="card"><h3>3. Sblocco scomodo</h3><p>Vuoi entrare comunque? Devi risolvere un rompicapo: calcolo mentale, sequenza di numeri, anagramma, un rilancio comico da scrivere nel momento, oppure un esercizio di inglese. Se vinci, sessione a tempo: allo scadere, nuova pausa.</p></div>
+
+<h2>Installazione</h2>
+<ol>
+<li>Tocca «Scarica l'app Android» qui sopra. Se richiesto, tocca «Scarica comunque».</li>
+<li>Apri il download e tocca <strong>mica-scrollo-1.3.apk</strong>. Consenti l'installazione da questa fonte, se Android te lo chiede.</li>
+<li>Apri Mica Scrollo e segui la configurazione guidata: attiva accessibilità, «mostra sopra altre app» e batteria senza restrizioni.</li>
+<li>Prova: apri Instagram. Deve comparire «Un attimo. Cosa cercavi?».</li>
+</ol>
+<p class="small">Se hai già una versione precedente, installa la nuova sopra: impostazioni e statistiche restano.</p>
+
+<div class="warn"><strong>Un attrito, non una prigione.</strong> Puoi sempre disattivare il servizio o disinstallare l'app: il punto è che farlo richieda una decisione consapevole, non un tap automatico. I dati restano solo sul tuo telefono: nessun account, nessun invio, l'app non usa internet.</div>
+
+<footer>Mica Scrollo · app Android gratuita<br>Il servizio di accessibilità guarda solo quale app passa in primo piano: non legge contenuti, messaggi o password.</footer>
+</main>
+<script>
+function downloadApk(){var m=document.getElementById('dlmsg');if(m)m.textContent='Preparo il download…';
+ fetch('mica-scrollo-1.3.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
+  var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-1.3.apk';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},60000);
+  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-scrollo-1.3.apk.';
+ }).catch(function(){if(m)m.textContent='Download non riuscito: controlla la connessione e riprova.';});}
+</script>
+</body></html>
