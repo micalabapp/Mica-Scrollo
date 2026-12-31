@@ -2,7 +2,7 @@
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mica Scrollo – Prima pensa, poi scrolla</title>
-<meta name="description" content="Apri Instagram? 3 minuti di attività vera. Poi scegli tu.">
+<meta name="description" content="Quanto vuoi scrollare? Altrettanto alleni. Rapporto 1 a 1, punti per categoria.">
 <style>
 :root{--bg:#EFF8F5;--surface:#fff;--surface-2:#E2F2EC;--primary:#0B6B6A;--accent:#FF7A66;--ink:#0F2E2C;--muted:#4E6E6A;--line:#CBE6DC;--r:26px;--fd:"Sora","Inter",system-ui,sans-serif;--fb:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}body{margin:0;font-family:var(--fb);background:var(--bg);color:var(--ink)}
@@ -43,13 +43,14 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
 <div class="icon" aria-hidden="true"><span class="dot"></span><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg></div>
 <h1 class="center">Mica Scrollo</h1>
 <p class="sub center">Prima pensa, poi scrolla.</p>
+<p class="small center"><strong>Quanto vuoi scrollare? Altrettanto alleni.</strong></p>
 
 <button class="btn" onclick="downloadApk()">⬇️ Scarica l'app →</button>
-<p class="small center" id="dlmsg">Versione 2.6 · Android · gratis · nessun account</p>
+<p class="small center" id="dlmsg">Versione 2.7 · Android · gratis · nessun account</p>
 
 <div class="flow">
   <div class="step"><span class="e">📱</span><b>Apri Instagram</b></div><div class="arrow">→</div>
-  <div class="step"><span class="e">⏳</span><b>3 minuti di attività vera</b></div><div class="arrow">→</div>
+  <div class="step"><span class="e">⏳</span><b>1:1 attività = social</b></div><div class="arrow">→</div>
   <div class="step"><span class="e">✅</span><b>Poi scegli tu</b></div>
 </div>
 
@@ -63,6 +64,7 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
   <span class="pill">💯 100 modi per...</span>
   <span class="pill">🇬🇧🇪🇸🇫🇷🇵🇹 Lingue</span><span class="pill">📖 Lettura</span><span class="pill">🎵 Canzoni</span>
   <span class="pill">🏋️ Squat</span><span class="pill">🎯 Al tuo livello</span>
+  <span class="pill">🏆 Punti per categoria</span>
 </div>
 
 <h2>Installa in 1 minuto</h2>
@@ -81,20 +83,21 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
 🎙️ La dettatura è di Android e può usare i server Google, solo al tocco di «Dillo a voce».<br>
 ♿ L'accessibilità vede solo quale app apri: non legge contenuti, messaggi o password.<br>
 🚪 Un attrito, non una prigione: disattivi o disinstalli quando vuoi.<br>
-⏱️ Durata attività configurabile 1/2/3/5 minuti. Le canzoni restano in inglese.</p>
+⏱️ Rapporto 1 a 1: 1, 3, 5 o 10 minuti di attività = altrettanti di social.<br>
+🏆 Punti, serie e precisione per categoria, solo sul telefono. Le canzoni restano in inglese.</p>
 </details>
 
 <footer>Mica Scrollo · Mica Lab</footer>
 </main>
 <script>
 function downloadApk(){var m=document.getElementById('dlmsg');if(m)m.textContent='Preparo il download…';
- fetch('mica-scrollo-2.6.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
+ fetch('mica-scrollo-2.7.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
   var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-2.6.apk';document.body.appendChild(a);a.click();a.remove();
+  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-2.7.apk';document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url);},60000);
-  if(m)m.textContent='Fatto: apri il download e tocca mica-scrollo-2.6.apk';
+  if(m)m.textContent='Fatto: apri il download e tocca mica-scrollo-2.7.apk';
  }).catch(function(){if(m)m.textContent='Non riuscito: riprova.';});}
 </script>
 </body></html>
