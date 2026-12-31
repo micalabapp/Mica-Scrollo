@@ -4,31 +4,34 @@
 <title>Mica Scrollo – Prima pensa, poi scrolla</title>
 <meta name="description" content="Mica Scrollo ti intercetta quando apri Instagram: 3 minuti di attività vera in catena, poi scegli tu. Il tempo che fai qui è tempo sottratto ai social.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#FFF8E7;color:#1c1c1c}
-main{max-width:560px;margin:0 auto;padding:28px 20px 44px}
-h1{font-size:44px;margin:16px 0 6px;letter-spacing:-.5px;line-height:1.05}
-h2{font-size:26px;margin:28px 0 10px;line-height:1.15}
-.sub{color:#C62828;font-size:21px;font-weight:800;margin:0 auto 18px;line-height:1.3}
-.desc{font-size:18px;line-height:1.55;color:#333;margin:0 0 18px}
+/* Kit Mica Lab direzione C «Menta e corallo» */
+:root{--bg:#EFF8F5;--surface:#FFFFFF;--surface-2:#E2F2EC;--primary:#0B6B6A;--on-primary:#FFFFFF;--accent:#FF7A66;--on-accent:#33150F;--accent-2:#FFD166;--ink:#0F2E2C;--muted:#4E6E6A;--line:#CBE6DC;--radius:26px;--font-display:"Sora","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink)}
+main{max-width:560px;margin:0 auto;padding:28px 20px 44px;position:relative}
+h1{font-family:var(--font-display);font-size:44px;font-weight:800;margin:16px 0 6px;letter-spacing:-.5px;line-height:1.05}
+h2{font-family:var(--font-display);font-size:26px;font-weight:700;margin:28px 0 10px;line-height:1.15}
+.sub{color:var(--primary);font-size:21px;font-weight:800;margin:0 auto 18px;line-height:1.3}
+.desc{font-size:18px;line-height:1.55;color:var(--ink);margin:0 0 18px}
 .center{text-align:center}
-.icon{width:120px;height:120px;border-radius:32px;background:#F5C542;display:flex;align-items:center;justify-content:center;font-size:64px;margin:18px auto 8px;box-shadow:0 10px 28px rgba(0,0,0,.16)}
-.btn{display:block;width:100%;min-height:60px;border:0;border-radius:999px;background:#F5C542;color:#111;font-size:19px;font-weight:800;padding:16px 20px;margin:12px 0;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 4px 14px rgba(198,140,0,.25)}
+.icon{width:120px;height:120px;border-radius:32px;background:var(--primary);display:flex;align-items:center;justify-content:center;margin:18px auto 8px;box-shadow:0 10px 24px rgba(11,107,106,.28);position:relative}
+.icon .dot{position:absolute;top:14px;right:14px;width:16px;height:16px;border-radius:50%;background:var(--accent)}
+.btn{display:block;width:100%;min-height:60px;border:0;border-radius:999px;background:var(--primary);color:var(--on-primary);font-family:var(--font-body);font-size:19px;font-weight:800;padding:16px 20px;margin:12px 0;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 8px 20px rgba(11,107,106,.30)}
 .btn:active{transform:scale(.99)}
-.small{font-size:14px;color:#666;line-height:1.45}
-.card{background:#fff;border-radius:22px;padding:18px;margin:10px 0;box-shadow:0 3px 14px rgba(0,0,0,.07)}
-.card h3{margin:2px 0 6px;font-size:20px}.card p{margin:0;line-height:1.45;color:#333}
+.small{font-size:14px;color:var(--muted);line-height:1.45}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:10px 0;box-shadow:0 10px 24px rgba(11,107,106,.12)}
+.card h3{font-family:var(--font-display);margin:2px 0 6px;font-size:20px}.card p{margin:0;line-height:1.45;color:var(--ink)}
 ol{line-height:1.6;font-size:17px;padding-left:22px}
-.warn{background:#FFF3CD;border-radius:16px;padding:14px 16px;line-height:1.5;margin:14px 0}
-footer{margin-top:32px;color:#888;font-size:13px;text-align:center;line-height:1.5}
+.warn{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;line-height:1.5;margin:14px 0}
+footer{margin-top:32px;color:var(--muted);font-size:13px;text-align:center;line-height:1.5}
 </style></head>
 <body><main>
-<div class="icon" aria-hidden="true">⏸️</div>
+<div class="icon" aria-hidden="true"><span class="dot"></span><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg></div>
 <h1 class="center">Mica Scrollo</h1>
 <p class="sub center">Prima pensa, poi scrolla</p>
 <p class="desc center">Quando apri Instagram, Mica Scrollo ti intercetta e parte una sessione di attività vera: 3 minuti di esercizi in catena col timer in alto — logica stile QI, memoria, un rilancio comico (anche dettato a voce), inglese, lettura di un classico, una canzone, squat col telefono in tasca, creatività. A tempo finito scegli tu: entri o lasci perdere. Il tempo che fai qui è tempo sottratto ai social, misurato davvero.</p>
 
 <button class="btn" onclick="downloadApk()">Scarica l'app Android</button>
-<p class="small center" id="dlmsg">Versione 2.0 · Android 8.0 o superiore · gratis, nessun account</p>
+<p class="small center" id="dlmsg">Versione 2.1 · Android 8.0 o superiore · gratis, nessun account</p>
 
 <h2>Come funziona</h2>
 <div class="card"><h3>1. Un sostituto, non un divieto</h3><p>Appena apri un social scelto da te (di base Instagram), parte il timer: 3 minuti di attività vera (configurabili 1/2/3/5), esercizi in catena uno dopo l'altro. Lo sblocco si guadagna col tempo, non col singolo esercizio giusto: errori e rinunce non azzerano nulla, e il tempo già fatto resta registrato. A tempo finito scegli: entri con una sessione a tempo, o lasci perdere.</p></div>
@@ -40,7 +43,7 @@ footer{margin-top:32px;color:#888;font-size:13px;text-align:center;line-height:1
 <h2>Installazione</h2>
 <ol>
 <li>Tocca «Scarica l'app Android» qui sopra. Se richiesto, tocca «Scarica comunque».</li>
-<li>Apri il download e tocca <strong>mica-scrollo-2.0.apk</strong>. Consenti l'installazione da questa fonte, se Android te lo chiede.</li>
+<li>Apri il download e tocca <strong>mica-scrollo-2.1.apk</strong>. Consenti l'installazione da questa fonte, se Android te lo chiede.</li>
 <li>Apri Mica Scrollo e segui la configurazione guidata: attiva accessibilità, «mostra sopra altre app» e batteria senza restrizioni.</li>
 <li>Prova: apri Instagram. Deve partire il timer dei 3 minuti di attività vera, con esercizi in catena.</li>
 </ol>
@@ -52,13 +55,13 @@ footer{margin-top:32px;color:#888;font-size:13px;text-align:center;line-height:1
 </main>
 <script>
 function downloadApk(){var m=document.getElementById('dlmsg');if(m)m.textContent='Preparo il download…';
- fetch('mica-scrollo-2.0.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
+ fetch('mica-scrollo-2.1.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
   var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-2.0.apk';document.body.appendChild(a);a.click();a.remove();
+  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-2.1.apk';document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url);},60000);
-  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-scrollo-2.0.apk.';
+  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-scrollo-2.1.apk.';
  }).catch(function(){if(m)m.textContent='Download non riuscito: controlla la connessione e riprova.';});}
 </script>
 </body></html>
