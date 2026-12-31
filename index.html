@@ -12,7 +12,7 @@ main{max-width:560px;margin:0 auto;padding:22px 18px 40px}
 .icon .dot{position:absolute;top:11px;right:11px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
 h1{font-family:var(--fd);font-size:42px;font-weight:800;margin:10px 0 2px;letter-spacing:-.5px;line-height:1.05}
 .sub{color:var(--primary);font-size:22px;font-weight:800;margin:0 0 14px}
-.btn{display:block;width:100%;min-height:64px;border:0;border-radius:999px;background:var(--primary);color:#fff;font-family:var(--fb);font-size:21px;font-weight:800;padding:17px 20px;margin:10px 0 6px;cursor:pointer;box-shadow:0 8px 20px rgba(11,107,106,.30)}
+.btn{display:block;width:100%;min-height:68px;border:0;border-radius:20px;background:var(--accent);color:#33150F;font-family:var(--fb);font-size:21px;font-weight:800;padding:17px 20px;margin:10px 0 6px;cursor:pointer;box-shadow:0 10px 24px rgba(255,122,102,.45)}
 .btn:active{transform:scale(.99)}
 .small{font-size:14px;color:var(--muted);margin:4px 0}
 .flow{display:flex;gap:8px;margin:18px 0 6px}
@@ -44,8 +44,8 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
 <h1 class="center">Mica Scrollo</h1>
 <p class="sub center">Prima pensa, poi scrolla.</p>
 
-<button class="btn" onclick="downloadApk()">⬇️ Scarica l'app</button>
-<p class="small center" id="dlmsg">Versione 2.4 · Android · gratis · nessun account</p>
+<button class="btn" onclick="downloadApk()">⬇️ Scarica l'app →</button>
+<p class="small center" id="dlmsg">Versione 2.5 · Android · gratis · nessun account</p>
 
 <div class="flow">
   <div class="step"><span class="e">📱</span><b>Apri Instagram</b></div><div class="arrow">→</div>
@@ -87,13 +87,13 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
 </main>
 <script>
 function downloadApk(){var m=document.getElementById('dlmsg');if(m)m.textContent='Preparo il download…';
- fetch('mica-scrollo-2.4.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
+ fetch('mica-scrollo-2.5.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
   var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-2.4.apk';document.body.appendChild(a);a.click();a.remove();
+  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-2.5.apk';document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url);},60000);
-  if(m)m.textContent='Fatto: apri il download e tocca mica-scrollo-2.4.apk';
+  if(m)m.textContent='Fatto: apri il download e tocca mica-scrollo-2.5.apk';
  }).catch(function(){if(m)m.textContent='Non riuscito: riprova.';});}
 </script>
 </body></html>
