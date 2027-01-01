@@ -46,7 +46,7 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
 <p class="small center"><strong>Quanto vuoi scrollare? Altrettanto alleni.</strong></p>
 
 <button class="btn" onclick="downloadApk()">⬇️ Scarica l'app →</button>
-<p class="small center" id="dlmsg">Versione 3.7 · Android · gratis · nessun account</p>
+<p class="small center" id="dlmsg">Versione 3.8 · Android · gratis · nessun account</p>
 
 <div class="flow">
   <div class="step"><span class="e">📱</span><b>Apri Instagram</b></div><div class="arrow">→</div>
@@ -72,6 +72,7 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
   <span class="pill">♟️ Scacchi a mosse vere</span><span class="pill">🧠 Scuola di memoria</span>
   <span class="pill">🎙️ Dettatura con pause, chiudi tu</span>
   <span class="pill">✅ Verifica non salta la domanda</span>
+  <span class="pill">⏳ Tempo scaduto? Finisci il quiz</span>
 </div>
 
 <h2>Installa in 1 minuto</h2>
@@ -93,20 +94,21 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
 🚪 Un attrito, non una prigione: disattivi o disinstalli quando vuoi.<br>
 ⏱️ Rapporto 1 a 1: con la barra scegli da 1 a 10 minuti di attività = altrettanti di social.<br>
 🏆 Punti, serie e precisione per categoria, solo sul telefono. Le canzoni restano in inglese.<br>
-✅ Sbagli? Resti sulla stessa domanda finché non la correggi: per cambiarla c'è il pulsante «Cambia».</p>
+✅ Sbagli? Resti sulla stessa domanda finché non la correggi: per cambiarla c'è il pulsante «Cambia».<br>
+⏳ Il tempo scade a metà quiz? Finisci quell'esercizio con calma, poi arriva «Fatto!».</p>
 </details>
 
 <footer>Mica Scrollo · Mica Lab</footer>
 </main>
 <script>
 function downloadApk(){var m=document.getElementById('dlmsg');if(m)m.textContent='Preparo il download…';
- fetch('mica-scrollo-3.7.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
+ fetch('mica-scrollo-3.8.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
   var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-3.7.apk';document.body.appendChild(a);a.click();a.remove();
+  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-3.8.apk';document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url);},60000);
-  if(m)m.textContent='Fatto: apri il download e tocca mica-scrollo-3.7.apk';
+  if(m)m.textContent='Fatto: apri il download e tocca mica-scrollo-3.8.apk';
  }).catch(function(){if(m)m.textContent='Non riuscito: riprova.';});}
 </script>
 </body></html>
