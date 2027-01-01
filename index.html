@@ -46,7 +46,7 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
 <p class="small center"><strong>Quanto vuoi scrollare? Altrettanto alleni.</strong></p>
 
 <button class="btn" onclick="downloadApk()">⬇️ Scarica l'app →</button>
-<p class="small center" id="dlmsg">Versione 3.2 · Android · gratis · nessun account</p>
+<p class="small center" id="dlmsg">Versione 3.3 · Android · gratis · nessun account</p>
 
 <div class="flow">
   <div class="step"><span class="e">📱</span><b>Apri Instagram</b></div><div class="arrow">→</div>
@@ -70,6 +70,7 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
   <span class="pill">🎭 Scuola di comicità</span><span class="pill">🔁 Ripassi intelligenti</span>
   <span class="pill">💡 Curiosità del giorno</span>
   <span class="pill">♟️ Scacchi a mosse vere</span><span class="pill">🧠 Scuola di memoria</span>
+  <span class="pill">🎙️ Dettatura con pause, chiudi tu</span>
 </div>
 
 <h2>Installa in 1 minuto</h2>
@@ -85,7 +86,7 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
 <summary>Dettagli e privacy</summary>
 <p>🔒 Dati solo sul telefono. Nessun account, nessun invio.<br>
 🌐 Internet solo per gli aggiornamenti, quando tocchi tu il pulsante.<br>
-🎙️ La dettatura è di Android e può usare i server Google, solo al tocco di «Dillo a voce».<br>
+🎙️ Dettatura continua: parla, fai pause, chiudi tu con «Fatto». Android/Google può usare i server Google solo durante la dettatura avviata da te.<br>
 🎤 Il canto usa il microfono solo al tocco su «Canta»: voce analizzata sul telefono, niente registrazioni salvate o inviate. Se neghi il permesso, l'esercizio si salta.<br>
 ♿ L'accessibilità vede solo quale app apri: non legge contenuti, messaggi o password.<br>
 🚪 Un attrito, non una prigione: disattivi o disinstalli quando vuoi.<br>
@@ -97,13 +98,13 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
 </main>
 <script>
 function downloadApk(){var m=document.getElementById('dlmsg');if(m)m.textContent='Preparo il download…';
- fetch('mica-scrollo-3.2.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
+ fetch('mica-scrollo-3.3.apk.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
   var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-3.2.apk';document.body.appendChild(a);a.click();a.remove();
+  var a=document.createElement('a');a.href=url;a.download='mica-scrollo-3.3.apk';document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url);},60000);
-  if(m)m.textContent='Fatto: apri il download e tocca mica-scrollo-3.2.apk';
+  if(m)m.textContent='Fatto: apri il download e tocca mica-scrollo-3.3.apk';
  }).catch(function(){if(m)m.textContent='Non riuscito: riprova.';});}
 </script>
 </body></html>
